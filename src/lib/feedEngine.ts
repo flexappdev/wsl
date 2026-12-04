@@ -28,7 +28,7 @@ export function makeFeedItem(
   const popVal = popTicker ? FMT.int(computeTicker(popTicker, ts, epoch)) : "—";
   const html = tpl.tpl
     .replace("{city}", city)
-    .replace("{n}", n.toLocaleString())
+    .replace("{n}", n.toLocaleString("en-US"))
     .replace("{pop}", popVal);
   return {
     k: `${ts}_${Math.floor(rand() * 1e6)}`,

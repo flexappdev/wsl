@@ -31,8 +31,8 @@ const GDP_REGIONS = [
 ];
 
 export default function GdpPage() {
-  const now = useNow();
   const epoch = SEED.epoch;
+  const now = useNow(1, epoch);
   const tickers = TICKER_IDS
     .map((id) => SEED.tickers.find((t) => t.id === id))
     .filter(Boolean);

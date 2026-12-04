@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 
 // Returns a ticking "now" timestamp driven by requestAnimationFrame.
 // `speed` multiplies real time — 1 = real time, 2 = double-speed for demos.
-export function useNow(speed = 1): number {
-  const [now, setNow] = useState(() => Date.now());
+// `start` is the first value on both server and client (pass the payload
+// epoch) so hydration matches; real time only starts ticking after mount.
+export function useNow(speed = 1, start?: number): number {
+  const [now, setNow] = useState(() => start ?? Date.now());
 
   useEffect(() => {
     let raf = 0;

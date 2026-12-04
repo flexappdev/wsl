@@ -62,7 +62,7 @@ function MiniLineChart({ data, label }: { data: { y: number; v: number }[]; labe
 }
 
 export function Hero({ tickers, cities, epoch }: Props) {
-  const now = useNow();
+  const now = useNow(1, epoch);
   const [popHover, setPopHover] = useState(false);
   const [gdpHover, setGdpHover] = useState(false);
 

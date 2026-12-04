@@ -13,12 +13,14 @@ type Props = {
 
 export function RightNowFeed({ templates, cities, popTicker, epoch }: Props) {
   const [items, setItems] = useState<FeedItem[]>(() => {
-    // Deterministic 6-item batch derived from the current minute — same on
-    // server render + first client render so there's no flash of empty state.
-    return makeInitialFeed(templates, cities, popTicker, epoch, Date.now(), 6);
+    // Deterministic 6-item batch from the payload epoch — identical on the
+    // server render and the first client render, even if a slow (cold) render
+    // crosses a minute boundary. Real time takes over after mount.
+    return makeInitialFeed(templates, cities, popTicker, epoch, epoch, 6);
   });
 
   useEffect(() => {
+    setItems(makeInitialFeed(templates, cities, popTicker, epoch, Date.now(), 6));
     const id = window.setInterval(() => {
       setItems((cur) => [makeFeedItem(Date.now(), templates, cities, popTicker, epoch), ...cur].slice(0, 30));
     }, 4000 + Math.random() * 4000);

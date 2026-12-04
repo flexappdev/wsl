@@ -24,7 +24,7 @@ function Sparkline({ values, color, w = 100, h = 32 }: { values: number[]; color
 }
 
 export function Ticker({ ticker, epoch }: { ticker: TickerType; epoch: number }) {
-  const now = useNow();
+  const now = useNow(1, epoch);
   const v = computeTicker(ticker, now, epoch);
   const IconCmp = I[ticker.icon] ?? Activity;
   const sparkData = useMemo(() => {
