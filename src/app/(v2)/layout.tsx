@@ -11,7 +11,7 @@ export default async function V2Layout({ children }: { children: React.ReactNode
   const mode: "live" | "seed" = payload.source.overall === "mongo" ? "live" : "seed";
 
   const footer = (
-    <footer className="ft">
+    <footer key="ft" className="ft">
       <div className="ft-brand">
         <span className="badge badge-version">{WSL_VERSION}</span>
         WSL · World Stats Live
