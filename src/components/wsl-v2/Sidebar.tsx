@@ -31,7 +31,7 @@ type Props = {
 
 export function Sidebar({ tickers, countries, epoch }: Props) {
   const path = usePathname();
-  const now = useNow();
+  const now = useNow(1, epoch);
   const pop = tickers.find((t) => t.id === "population");
   const co2 = tickers.find((t) => t.id === "co2");
   const tour = tickers.find((t) => t.id === "tourism");
